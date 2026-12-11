@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard';
 import UploadTextile from './pages/UploadTextile';
 import './styles/global.css';
 import About from './components/About';
+import HowItWorks from './components/HowItWorks';
 function normalizePath(pathname) {
   if (!pathname || pathname === '/') return '/';
   return pathname.replace(/\/+$/, '') || '/';
@@ -65,6 +66,7 @@ function App() {
         <Hero />
         <TextileJourney />
         <About />
+         <HowItWorks />
       </>
     );
   };
