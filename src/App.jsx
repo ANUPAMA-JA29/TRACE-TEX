@@ -9,6 +9,7 @@ import About from './components/About';
 import HowItWorks from './components/HowItWorks';
 import Impact from "./components/Impact";
 import PlatformModules from './components/PlatformModules';
+import Footer from './components/Footer';
 function normalizePath(pathname) {
   if (!pathname || pathname === '/') return '/';
   return pathname.replace(/\/+$/, '') || '/';
@@ -76,11 +77,12 @@ function App() {
   };
 
   return (
-    <>
-      <Navbar currentPath={currentPath} onNavigate={navigate} />
-      <main>{renderPage()}</main>
-    </>
-  );
+  <>
+    <Navbar currentPath={currentPath} onNavigate={navigate} />
+    <main>{renderPage()}</main>
+    <Footer onNavigate={navigate} />
+  </>
+);
 }
 
 export default App;
