@@ -1,25 +1,52 @@
-
 import React, { useState, useEffect } from 'react';
 import '../styles/navbar.css';
 
-function Navbar() {
+function Navbar({ currentPath = '/', onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const isHomePage = currentPath === '/';
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [currentPath]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleLinkClick = (event, path) => {
+    closeMenu();
+    if (onNavigate) {
+      event.preventDefault();
+      onNavigate(path);
+    }
+  };
+
+  const useLightNavbar = !isHomePage || scrolled;
+
   return (
-    <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
-      <a href="#home" className="navbar-brand" onClick={closeMenu}>
+    <header className={`navbar ${useLightNavbar ? 'navbar-scrolled' : ''}`}>
+      <a
+        href="/"
+        className="navbar-brand"
+        onClick={(e) => handleLinkClick(e, '/')}
+      >
         TRACE<span>-TEX</span>
         <small>TEXTILE INTELLIGENCE</small>
       </a>
@@ -34,13 +61,41 @@ function Navbar() {
         <span></span>
       </button>
 
-      <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'}>
-        <a href="#about" onClick={closeMenu}>About</a>
-        <a href="#journey" onClick={closeMenu}>Our Journey</a>
-        <a href="#features" onClick={closeMenu}>Platform</a>
-        <a href="#impact" onClick={closeMenu}>Impact</a>
-        <a href="#journey" className="nav-cta" onClick={closeMenu}>
-          Explore <span>↗</span>
+      <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'} aria-label="Primary navigation">
+        <a
+          href="/#journey"
+          onClick={(e) => handleLinkClick(e, '/#journey')}
+        >
+          Our Journey
+        </a>
+        <a
+          href="/dashboard"
+          className={currentPath === '/dashboard' ? 'nav-link-active' : ''}
+          aria-current={currentPath === '/dashboard' ? 'page' : undefined}
+          onClick={(e) => handleLinkClick(e, '/dashboard')}
+        >
+          Dashboard
+        </a>
+        <a
+          href="/upload-textile"
+          className={currentPath === '/upload-textile' ? 'nav-link-active' : ''}
+          aria-current={currentPath === '/upload-textile' ? 'page' : undefined}
+          onClick={(e) => handleLinkClick(e, '/upload-textile')}
+        >
+          Upload Textile
+        </a>
+        <a
+          href={currentPath === '/upload-textile' ? '/dashboard' : '/upload-textile'}
+          className="nav-cta"
+          onClick={(e) =>
+            handleLinkClick(
+              e,
+              currentPath === '/upload-textile' ? '/dashboard' : '/upload-textile'
+            )
+          }
+        >
+          {currentPath === '/upload-textile' ? 'Dashboard' : 'Register'}{' '}
+          <span>↗</span>
         </a>
       </nav>
     </header>

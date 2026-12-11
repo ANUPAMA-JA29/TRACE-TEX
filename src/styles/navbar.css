@@ -17,7 +17,7 @@
   color: var(--forest);
   padding-top: 15px;
   padding-bottom: 15px;
-  box-shadow: 0 1px 0 var(--border);
+  border-bottom: 1px solid var(--border);
   backdrop-filter: blur(14px);
 }
 
@@ -54,6 +54,11 @@
 
 .nav-links > a:hover {
   opacity: 0.65;
+}
+
+.nav-links > a.nav-link-active {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
 }
 
 .nav-links .nav-cta {
