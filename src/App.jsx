@@ -7,6 +7,8 @@ import UploadTextile from './pages/UploadTextile';
 import './styles/global.css';
 import About from './components/About';
 import HowItWorks from './components/HowItWorks';
+import Impact from "./components/Impact";
+import PlatformModules from './components/PlatformModules';
 function normalizePath(pathname) {
   if (!pathname || pathname === '/') return '/';
   return pathname.replace(/\/+$/, '') || '/';
@@ -62,12 +64,14 @@ function App() {
       return <UploadTextile onNavigate={navigate} />;
     }
     return (
-      <>
-        <Hero />
-        <TextileJourney />
-        <About />
-         <HowItWorks />
-      </>
+     <>
+  <Hero />
+  <PlatformModules onNavigate={navigate} />
+  <TextileJourney />
+  <About />
+  <HowItWorks />
+  <Impact />
+</>
     );
   };
 
