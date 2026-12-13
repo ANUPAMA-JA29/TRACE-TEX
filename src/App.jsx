@@ -4,6 +4,11 @@ import Hero from './components/Hero';
 import TextileJourney from './components/TextileJourney';
 import Dashboard from './pages/Dashboard';
 import UploadTextile from './pages/UploadTextile';
+import QRTracking from './pages/QRTracking';
+import BatchDetails from './pages/BatchDetails';
+import RecoveryRecommendation from './pages/RecoveryRecommendation';
+import RecommendationDetails from './pages/RecommendationDetails';
+import RecyclerDirectory from './pages/RecyclerDirectory';
 import './styles/global.css';
 import About from './components/About';
 import HowItWorks from './components/HowItWorks';
@@ -63,6 +68,25 @@ function App() {
     }
     if (currentPath === '/upload-textile') {
       return <UploadTextile onNavigate={navigate} />;
+    }
+    if (currentPath === '/qr-tracking') {
+      return <QRTracking onNavigate={navigate} />;
+    }
+    if (currentPath.startsWith('/track/')) {
+      const batchId = decodeURIComponent(currentPath.slice('/track/'.length));
+      return <BatchDetails batchId={batchId} onNavigate={navigate} />;
+    }
+    if (currentPath === '/recovery-recommendation') {
+      return <RecoveryRecommendation onNavigate={navigate} />;
+    }
+    if (currentPath.startsWith('/recovery-recommendation/')) {
+      const batchId = decodeURIComponent(
+        currentPath.slice('/recovery-recommendation/'.length)
+      );
+      return <RecommendationDetails batchId={batchId} onNavigate={navigate} />;
+    }
+    if (currentPath === '/recycler-directory') {
+      return <RecyclerDirectory onNavigate={navigate} />;
     }
     return (
      <>

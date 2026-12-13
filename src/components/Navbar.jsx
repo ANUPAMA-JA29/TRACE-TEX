@@ -40,6 +40,13 @@ function Navbar({ currentPath = '/', onNavigate }) {
 
   const useLightNavbar = !isHomePage || scrolled;
 
+  const isQrActive =
+    currentPath === '/qr-tracking' || currentPath.startsWith('/track/');
+  const isRecoveryActive =
+    currentPath === '/recovery-recommendation' ||
+    currentPath.startsWith('/recovery-recommendation/');
+  const isDirectoryActive = currentPath === '/recycler-directory';
+
   return (
     <header className={`navbar ${useLightNavbar ? 'navbar-scrolled' : ''}`}>
       <a
@@ -83,6 +90,30 @@ function Navbar({ currentPath = '/', onNavigate }) {
           onClick={(e) => handleLinkClick(e, '/upload-textile')}
         >
           Upload Textile
+        </a>
+        <a
+          href="/qr-tracking"
+          className={isQrActive ? 'nav-link-active' : ''}
+          aria-current={isQrActive ? 'page' : undefined}
+          onClick={(e) => handleLinkClick(e, '/qr-tracking')}
+        >
+          QR Tracking
+        </a>
+        <a
+          href="/recovery-recommendation"
+          className={isRecoveryActive ? 'nav-link-active' : ''}
+          aria-current={isRecoveryActive ? 'page' : undefined}
+          onClick={(e) => handleLinkClick(e, '/recovery-recommendation')}
+        >
+          Recovery Recommendation
+        </a>
+        <a
+          href="/recycler-directory"
+          className={isDirectoryActive ? 'nav-link-active' : ''}
+          aria-current={isDirectoryActive ? 'page' : undefined}
+          onClick={(e) => handleLinkClick(e, '/recycler-directory')}
+        >
+          Recycler Directory
         </a>
         <a
           href={currentPath === '/upload-textile' ? '/dashboard' : '/upload-textile'}

@@ -43,12 +43,13 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(20px, 3vw, 42px);
+  gap: clamp(14px, 1.8vw, 30px);
 }
 
 .nav-links > a {
   font-size: 12px;
   font-weight: 500;
+  white-space: nowrap;
   transition: opacity 250ms ease;
 }
 
@@ -87,7 +88,7 @@
   background: currentColor;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1040px) {
   .navbar {
     padding: 20px var(--page-padding);
   }
@@ -110,7 +111,7 @@
     align-items: flex-start;
     justify-content: center;
     padding: 80px var(--page-padding);
-    gap: 30px;
+    gap: 22px;
     transform: translateY(-110%);
     transition: transform 350ms ease;
   }
@@ -121,6 +122,6 @@
 
   .nav-links > a {
     font-family: var(--font-display);
-    font-size: 34px;
+    font-size: 30px;
   }
 }

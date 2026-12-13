@@ -82,6 +82,24 @@ function Footer({ onNavigate }) {
           >
             Upload Textile
           </a>
+          <a
+            href="/qr-tracking"
+            onClick={(e) => handleNavigation(e, '/qr-tracking')}
+          >
+            QR Tracking
+          </a>
+          <a
+            href="/recovery-recommendation"
+            onClick={(e) => handleNavigation(e, '/recovery-recommendation')}
+          >
+            Recovery Recommendation
+          </a>
+          <a
+            href="/recycler-directory"
+            onClick={(e) => handleNavigation(e, '/recycler-directory')}
+          >
+            Recycler Directory
+          </a>
         </div>
 
         <div className="footer-closing footer-reveal">
